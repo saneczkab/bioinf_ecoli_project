@@ -47,7 +47,7 @@ analyze() {
     fastqc "$read1" "$read2" --outdir fastqc_raw
     fastp -i "$read1" -I "$read2" -o "$clean_read1" -O "$clean_read2" \
         --detect_adapter_for_pe --qualified_quality_phred 20 --length_required 36 --json fastp.json --html fastp.html
-    fastqc "$clean_read1" "$clean_read2" -o fastqc_clean
+    fastqc "$clean_read1" "$clean_read2" -outdir fastqc_clean
     multiqc . -o multiqc_report
 
     bwa mem -t 4 ../REL606.fasta "$clean_read1" "$clean_read2" > aln.sam
