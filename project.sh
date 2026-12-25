@@ -58,7 +58,7 @@ analyze() {
     samtools stats aln.sorted.bam | grep ^SN
     samtools depth -a aln.sorted.bam | awk '{sum+=$3} END {print "Mean depth:", sum/NR}'
 
-    bcftools mpileup -f ../REL606.fasta aln.sorted.bam -Ou | bcftools call -mv -Oz -o variants.vcf.gz
+    bcftools mpileup -f ../REL606.fasta aln.sorted.bam -Ou | bcftools call --ploidy 1 -mv -Oz -o variants.vcf.gz
     tabix -p vcf variants.vcf.gz
 
     bcftools view variants.vcf.gz | grep -v "^##"
